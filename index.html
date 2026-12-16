@@ -34,12 +34,8 @@
   .carte p { color:#ddd6fe; }
   .exemple { padding:0; overflow:hidden; cursor:pointer; transition:transform .2s; }
   .exemple:hover { transform:translateY(-5px); }
-  .exemple .visuel { height:140px; display:flex; align-items:center; justify-content:center; font-size:3.2rem; }
-  .exemple .texte { padding:22px 26px 26px; }
-  .exemple .voir { display:inline-block; margin-top:12px; color:var(--cyan); font-weight:700; }
-  .v1 { background:linear-gradient(135deg,#f472b6,#a78bfa); }
-  .v2 { background:linear-gradient(135deg,#22d3ee,#3b82f6); }
-  .v3 { background:linear-gradient(135deg,#fbbf24,#f97316); }
+  .exemple .texte { padding:20px 24px 24px; }
+  .exemple .voir { display:inline-block; margin-top:10px; color:var(--cyan); font-weight:700; }
   .prix { max-width:460px; margin:0 auto; text-align:center; border:2px solid transparent; background:linear-gradient(var(--nuit),var(--nuit)) padding-box,linear-gradient(135deg,var(--violet),var(--rose),var(--cyan)) border-box; border-radius:26px; padding:40px 34px; }
   .prix .montant { font-size:3.6rem; font-weight:800; }
   .prix .montant small { font-size:1.1rem; font-weight:500; color:#c4b5fd; }
@@ -49,6 +45,38 @@
   .contact { text-align:center; }
   footer { text-align:center; padding:40px 6%; color:#a78bfa; font-size:.9rem; }
 
+  /* Mini-maquettes dans un faux navigateur */
+  .navigateur { background:#1b1530; border-radius:12px 12px 0 0; overflow:hidden; }
+  .barre { display:flex; align-items:center; gap:6px; padding:9px 12px; background:#2a2145; }
+  .barre i { width:9px; height:9px; border-radius:50%; display:block; }
+  .barre i:nth-child(1) { background:#ff5f57; }
+  .barre i:nth-child(2) { background:#febc2e; }
+  .barre i:nth-child(3) { background:#28c840; }
+  .barre .url { flex:1; margin-left:8px; background:#120d24; color:#a78bfa; font-size:.72rem; padding:3px 10px; border-radius:999px; white-space:nowrap; overflow:hidden; }
+  .ecran { height:170px; position:relative; overflow:hidden; }
+
+  /* Mini salon */
+  .e1 { background:#fff7fb; }
+  .e1 .m-haut { height:62px; background:linear-gradient(135deg,#f9a8d4,#c4b5fd); display:flex; align-items:center; justify-content:center; color:#fff; font-family:Georgia,serif; font-size:1.15rem; letter-spacing:2px; }
+  .e1 .m-ligne { height:8px; border-radius:4px; background:#f5c2e0; margin:10px 18px 0; }
+  .e1 .m-ligne.court { width:55%; }
+  .e1 .m-btn { width:90px; height:20px; border-radius:999px; background:#be185d; margin:14px auto 0; }
+
+  /* Mini artisan */
+  .e2 { background:#0b1b2b; }
+  .e2 .m-haut { height:62px; background:linear-gradient(135deg,#0ea5e9,#1e3a8a); display:flex; align-items:center; padding:0 18px; color:#fff; font-weight:800; font-size:1rem; }
+  .e2 .m-cartes { display:flex; gap:8px; padding:12px 14px 0; }
+  .e2 .m-cartes div { flex:1; height:48px; border-radius:8px; background:#12304a; border-left:4px solid #f59e0b; }
+  .e2 .m-btn { width:120px; height:22px; border-radius:6px; background:#f59e0b; margin:14px 14px 0; }
+
+  /* Mini boutique */
+  .e3 { background:#fffbeb; }
+  .e3 .m-haut { height:50px; background:linear-gradient(135deg,#fbbf24,#f97316); display:flex; align-items:center; justify-content:center; color:#fff; font-weight:800; font-size:1rem; }
+  .e3 .m-prod { display:flex; gap:8px; padding:12px 14px 0; }
+  .e3 .m-prod div { flex:1; height:84px; border-radius:10px; background:#fff; box-shadow:0 3px 8px rgba(194,65,12,.15); position:relative; }
+  .e3 .m-prod div::before { content:""; display:block; height:46px; border-radius:10px 10px 0 0; background:linear-gradient(135deg,#fde68a,#fdba74); }
+  .e3 .m-prod div::after { content:""; display:block; width:50%; height:8px; border-radius:4px; background:#f97316; margin:10px auto 0; }
+
   /* Fenêtre d'exemple en grand */
   .modal { display:none; position:fixed; inset:0; z-index:50; background:rgba(8,5,20,.85); overflow-y:auto; padding:20px; }
   .modal.ouvert { display:block; }
@@ -56,7 +84,6 @@
   .fermer { position:fixed; top:18px; right:18px; z-index:60; background:#fff; color:#111; border:none; border-radius:999px; padding:10px 20px; font-weight:700; font-size:1rem; cursor:pointer; }
   .note-demo { background:#111; color:#ddd; text-align:center; font-size:.85rem; padding:8px; }
 
-  /* Exemple 1 : salon de coiffure */
   .salon { background:#fff7fb; color:#3b1d33; font-family:Georgia,'Times New Roman',serif; }
   .salon .bandeau { background:linear-gradient(135deg,#f9a8d4,#c4b5fd); text-align:center; padding:60px 24px; }
   .salon .bandeau h1 { font-size:2.6rem; color:#fff; letter-spacing:2px; }
@@ -66,7 +93,6 @@
   .salon .ligne { display:flex; justify-content:space-between; border-bottom:1px dashed #f0abfc; padding:10px 0; }
   .salon .rdv { display:inline-block; margin-top:22px; background:#be185d; color:#fff; padding:14px 30px; border-radius:999px; text-decoration:none; font-family:Arial,sans-serif; font-weight:700; }
 
-  /* Exemple 2 : artisan */
   .artisan { background:#0b1b2b; color:#e6f1ff; font-family:Arial,Helvetica,sans-serif; }
   .artisan .bandeau { background:linear-gradient(135deg,#0ea5e9,#1e3a8a); padding:60px 28px; }
   .artisan .bandeau h1 { font-size:2.4rem; }
@@ -77,7 +103,6 @@
   .artisan .service { background:#12304a; border-radius:12px; padding:18px; border-left:5px solid #f59e0b; }
   .artisan .appel { display:inline-block; margin-top:26px; background:#f59e0b; color:#111; padding:16px 32px; border-radius:10px; text-decoration:none; font-weight:800; }
 
-  /* Exemple 3 : boutique */
   .boutique { background:#fffbeb; color:#422006; font-family:'Trebuchet MS',Arial,sans-serif; }
   .boutique .bandeau { background:linear-gradient(135deg,#fbbf24,#f97316); text-align:center; padding:50px 24px; }
   .boutique .bandeau h1 { font-size:2.4rem; color:#fff; }
@@ -85,8 +110,8 @@
   .boutique .corps { padding:34px 28px; }
   .boutique h2 { color:#c2410c; font-size:1.5rem; margin-bottom:16px; text-align:left; }
   .boutique .produits { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:16px; }
-  .boutique .produit { background:#fff; border-radius:14px; padding:18px; text-align:center; box-shadow:0 4px 14px rgba(194,65,12,.12); }
-  .boutique .produit .emoji { font-size:2.8rem; }
+  .boutique .produit { background:#fff; border-radius:14px; padding:0 0 18px; text-align:center; box-shadow:0 4px 14px rgba(194,65,12,.12); overflow:hidden; }
+  .boutique .produit .photo { height:110px; background:linear-gradient(135deg,#fde68a,#fdba74); margin-bottom:12px; }
   .boutique .produit .pr { font-weight:800; color:#c2410c; margin:6px 0 10px; }
   .boutique .produit button { background:#f97316; color:#fff; border:none; border-radius:999px; padding:9px 18px; font-weight:700; cursor:pointer; }
 </style>
@@ -126,9 +151,42 @@
   <h2>Quelques exemples</h2>
   <p class="sous-titre">Appuyez sur un exemple pour le voir en grand.</p>
   <div class="grille">
-    <div class="carte exemple" onclick="ouvrir('m1')"><div class="visuel v1">💇</div><div class="texte"><h3>Le salon de coiffure</h3><p>Prestations, tarifs et prise de rendez-vous en un clic.</p><span class="voir">Voir l'exemple →</span></div></div>
-    <div class="carte exemple" onclick="ouvrir('m2')"><div class="visuel v2">🔧</div><div class="texte"><h3>L'artisan</h3><p>Vos services, vos réalisations, et un bouton pour vous appeler.</p><span class="voir">Voir l'exemple →</span></div></div>
-    <div class="carte exemple" onclick="ouvrir('m3')"><div class="visuel v3">🛍️</div><div class="texte"><h3>La boutique</h3><p>Vos produits bien mis en avant, avec vente en ligne.</p><span class="voir">Voir l'exemple →</span></div></div>
+
+    <div class="carte exemple" onclick="ouvrir('m1')">
+      <div class="navigateur">
+        <div class="barre"><i></i><i></i><i></i><span class="url">salon-elena.fr</span></div>
+        <div class="ecran e1">
+          <div class="m-haut">SALON ÉLÉNA</div>
+          <div class="m-ligne"></div><div class="m-ligne court"></div><div class="m-ligne"></div>
+          <div class="m-btn"></div>
+        </div>
+      </div>
+      <div class="texte"><h3>Le salon de coiffure</h3><p>Prestations, tarifs et prise de rendez-vous en un clic.</p><span class="voir">Voir l'exemple →</span></div>
+    </div>
+
+    <div class="carte exemple" onclick="ouvrir('m2')">
+      <div class="navigateur">
+        <div class="barre"><i></i><i></i><i></i><span class="url">martin-plomberie.fr</span></div>
+        <div class="ecran e2">
+          <div class="m-haut">MARTIN PLOMBERIE</div>
+          <div class="m-cartes"><div></div><div></div><div></div></div>
+          <div class="m-btn"></div>
+        </div>
+      </div>
+      <div class="texte"><h3>L'artisan</h3><p>Vos services, vos réalisations, et un bouton pour vous appeler.</p><span class="voir">Voir l'exemple →</span></div>
+    </div>
+
+    <div class="carte exemple" onclick="ouvrir('m3')">
+      <div class="navigateur">
+        <div class="barre"><i></i><i></i><i></i><span class="url">la-petite-ruche.fr</span></div>
+        <div class="ecran e3">
+          <div class="m-haut">LA PETITE RUCHE</div>
+          <div class="m-prod"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+      <div class="texte"><h3>La boutique</h3><p>Vos produits bien mis en avant, avec vente en ligne.</p><span class="voir">Voir l'exemple →</span></div>
+    </div>
+
   </div>
 </section>
 
@@ -190,7 +248,7 @@
       </div>
       <h2>Zone d'intervention</h2>
       <p>Paris et toute l'Île-de-France.</p>
-      <a class="appel" href="#">📞 Appeler maintenant</a>
+      <a class="appel" href="#">Appeler maintenant</a>
     </div>
   </div>
 </div>
@@ -204,9 +262,9 @@
     <div class="corps">
       <h2>Nos produits</h2>
       <div class="produits">
-        <div class="produit"><div class="emoji">🍯</div><strong>Miel de fleurs</strong><div class="pr">8 €</div><button>Ajouter</button></div>
-        <div class="produit"><div class="emoji">🕯️</div><strong>Bougie à la cire d'abeille</strong><div class="pr">14 €</div><button>Ajouter</button></div>
-        <div class="produit"><div class="emoji">🎁</div><strong>Coffret cadeau</strong><div class="pr">29 €</div><button>Ajouter</button></div>
+        <div class="produit"><div class="photo"></div><strong>Miel de fleurs</strong><div class="pr">8 €</div><button>Ajouter</button></div>
+        <div class="produit"><div class="photo"></div><strong>Bougie à la cire d'abeille</strong><div class="pr">14 €</div><button>Ajouter</button></div>
+        <div class="produit"><div class="photo"></div><strong>Coffret cadeau</strong><div class="pr">29 €</div><button>Ajouter</button></div>
       </div>
     </div>
   </div>
